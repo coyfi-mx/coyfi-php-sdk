@@ -120,14 +120,12 @@ trait HasFromArray
 
             if (isset($attributes['consignment']['locations'])) {
                 $cfdi->consignment->locations = array_map(function ($location_attributtes) {
-                    $location = new Location([
+                    $location = new Location(array_merge([
                         'type' => $location_attributtes['type'],
                         'rfc' => $location_attributtes['rfc'],
                         'name' => $location_attributtes['name'],
                         'date' => $location_attributtes['date'],
-                        ...isset($location_attributtes['distance']) ? ['distance' => $location_attributtes['distance']] : [],
-
-                    ]);
+                    ], isset($location_attributtes['distance']) ? ['distance' => $location_attributtes['distance']] : []));
 
                     if (isset($location_attributtes['addresses'])) {
                         $location->addresses = array_map(fn ($address) => new Address($address), $location_attributtes['addresses']);
