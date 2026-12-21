@@ -6,10 +6,18 @@ use Coyfi\Exceptions\APIException;
 use Coyfi\Exceptions\NoKeyProvidedException;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
+use Psr\Http\Message\ResponseInterface;
 
 class ApiResource
 {
-    private static $instances = [];
+    /**
+     * Handler de Guzzle para pruebas (p. ej. un HandlerStack con MockHandler).
+     *
+     * @internal
+     *
+     * @var callable|null
+     */
+    private static $handler = null;
 
     public $client;
 
@@ -19,11 +27,25 @@ class ApiResource
             throw new NoKeyProvidedException;
         }
 
-        $this->client = new Client([
-            'base_uri' => Coyfi::config('sdk.api_url'),
+        $options = [
+            'base_uri' => Coyfi::getApiUrl(),
             'auth' => [Coyfi::getKey(), Coyfi::getSecret()],
             'timeout' => 60.0,
-        ]);
+        ];
+
+        if (self::$handler) {
+            $options['handler'] = self::$handler;
+        }
+
+        $this->client = new Client($options);
+    }
+
+    /**
+     * @internal Solo para pruebas.
+     */
+    public static function setHandler(?callable $handler): void
+    {
+        self::$handler = $handler;
     }
 
     /**
@@ -51,6 +73,9 @@ class ApiResource
         }
     }
 
+    /**
+     * @throws APIException
+     */
     public static function put($uri, $json = [])
     {
         $apiResource = ApiResource::getInstance();
@@ -98,24 +123,27 @@ class ApiResource
         }
     }
 
+    /**
+     * Crea el cliente en cada petición con las credenciales vigentes de Coyfi::setup(),
+     * para que un mismo proceso pueda alternar entre varias cuentas (una por emisor).
+     */
     private static function getInstance(): ApiResource
     {
-        $cls = static::class;
-        if (! isset(self::$instances[$cls])) {
-            self::$instances[$cls] = new static;
-        }
-
-        return self::$instances[$cls];
+        return new static;
     }
 
-    private function processResponse($response)
+    /**
+     * JSON se decodifica a arreglo; cualquier otro tipo (PDF, XML, etc.) se regresa como string.
+     */
+    private function processResponse(ResponseInterface $response)
     {
-        switch ($response->getHeader('Content-Type')[0]) {
-            case 'application/json':
-                return json_decode($response->getBody()->getContents(), true);
-            case 'application/pdf':
-            case 'text/xml; charset=UTF-8':
-                return $response->getBody()->getContents();
+        $body = (string) $response->getBody();
+        $contentType = strtolower(trim(explode(';', $response->getHeaderLine('Content-Type'))[0]));
+
+        if ($contentType === 'application/json' || substr($contentType, -5) === '+json') {
+            return json_decode($body, true);
         }
+
+        return $body;
     }
 }

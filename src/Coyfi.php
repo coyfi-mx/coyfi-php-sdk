@@ -6,11 +6,26 @@ class Coyfi
 {
     private static $key;
     private static $secret;
+    private static $apiUrl;
 
-    public static function setup($key, $secret)
+    /**
+     * @param  string|null  $apiUrl  URL base de la API. Si es null se usa COYFI_API_URL o el default de config/sdk.php.
+     */
+    public static function setup($key, $secret, $apiUrl = null)
     {
         self::$key = $key;
         self::$secret = $secret;
+        self::$apiUrl = $apiUrl;
+    }
+
+    /**
+     * URL base efectiva, siempre con "/" final para que las rutas relativas (p. ej. "cfdi") se resuelvan bien.
+     */
+    public static function getApiUrl(): string
+    {
+        $url = self::$apiUrl ?: self::config('sdk.api_url');
+
+        return rtrim($url, '/') . '/';
     }
 
     public static function getKey()
@@ -39,8 +54,12 @@ class Coyfi
 
     public static function env($key, $default = null)
     {
-        $env = $_ENV[$key] ?? null;
+        $env = $_ENV[$key] ?? $_SERVER[$key] ?? null;
+        if ($env === null) {
+            $env = getenv($key);
+            $env = $env === false ? null : $env;
+        }
 
-        return $env === null ? $default : $env;
+        return $env === null || $env === '' ? $default : $env;
     }
 }
