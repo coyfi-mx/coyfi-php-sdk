@@ -15,7 +15,10 @@ class City extends Model
     public $available_at;
     public $revoked_at;
 
-    public static function find($name, $state): ?static
+    /**
+     * @return static|null
+     */
+    public static function find($name, $state)
     {
         $state = State::findByName($state);
         $items = self::query(['name' => $name, 'state_id' => $state->id]);

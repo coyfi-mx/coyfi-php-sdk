@@ -63,7 +63,7 @@ class ApiResource
                         'Content-Type' => 'application/json',
                         'X-Requested-With' => 'XMLHttpRequest',
                     ],
-                    'json' => [...$json, '_method' => 'PUT'],
+                    'json' => array_merge($json, ['_method' => 'PUT']),
                 ]
             );
 

@@ -6,14 +6,20 @@ class Model extends CoyfiObject
 {
     protected static $table;
 
-    public static function findByCode($code): ?static
+    /**
+     * @return static|null
+     */
+    public static function findByCode($code)
     {
         $items = self::query(['code' => $code]);
 
         return array_pop($items);
     }
 
-    public static function findByName($name): ?static
+    /**
+     * @return static|null
+     */
+    public static function findByName($name)
     {
         $items = self::query(['name' => $name]);
 

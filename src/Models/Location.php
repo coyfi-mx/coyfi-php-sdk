@@ -11,7 +11,10 @@ class Location extends Model
     public $name;
     public $code;
 
-    public static function find($name, $state, $zip_code): ?static
+    /**
+     * @return static|null
+     */
+    public static function find($name, $state, $zip_code)
     {
         $zip_code = ZipCode::findByCode($zip_code);
         if ($zip_code->location_id) {
