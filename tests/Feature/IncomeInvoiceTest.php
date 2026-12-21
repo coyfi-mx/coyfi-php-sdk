@@ -23,7 +23,7 @@ class IncomeInvoiceTest extends TestCase
             'cfdi_type' => 'I',
             'payment_form' => '01',
             'payment_method' => 'PUE',
-            'payment_conditions' => 'Sin condiciones',
+            'payment_terms' => 'Sin condiciones',
             'receiver' => new Receiver([
                 'cfdi_use' => 'S01',
                 'business_name' => 'PUBLICO EN GENERAL',

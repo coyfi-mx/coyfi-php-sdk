@@ -26,8 +26,7 @@ class PaymentComplementTest extends TestCase
             'invoice_number' => 1,
             'invoice_prefix' => 'P',
             'cfdi_type' => 'P',
-            'payment_conditions' => 'Sin condiciones',
-            'payment_number' => 2,
+            'payment_terms' => 'Sin condiciones',
             'receiver' => new Receiver([
                 'cfdi_use' => 'G03',
                 'business_name' => 'MARIA OLIVIA MARTINEZ SAGAZ',
@@ -49,7 +48,6 @@ class PaymentComplementTest extends TestCase
             'payment_complements' => [
                 new PaymentComplement([
                     'payment_date' => date_format($now, 'Y-m-d H:i:s'),
-                    'payment_method' => 'PUE',
                     'payment_form' => '01',
                     'currency' => 'MXN',
                     'exchange_rate' => 1,

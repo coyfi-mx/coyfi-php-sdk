@@ -52,7 +52,6 @@ class CreateCfdiFromArrayTest extends TestCase
             'payment_complements' => [
                 [
                     'payment_date' => date_format($now, 'Y-m-d H:i:s'),
-                    'payment_method' => 'PUE',
                     'payment_form' => '01',
                     'currency' => 'MXN',
                     'exchange_rate' => 1,

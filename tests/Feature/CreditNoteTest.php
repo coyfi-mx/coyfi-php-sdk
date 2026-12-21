@@ -23,7 +23,7 @@ class CreditNoteTest extends TestCase
             'cfdi_type' => 'E',
             'payment_form' => '01',
             'payment_method' => 'PUE',
-            'payment_conditions' => 'Sin condiciones',
+            'payment_terms' => 'Sin condiciones',
             'payment_date' => date_format($now, 'Y-m-d H:i:s'),
             'receiver' => [
                 'cfdi_use' => 'G03',

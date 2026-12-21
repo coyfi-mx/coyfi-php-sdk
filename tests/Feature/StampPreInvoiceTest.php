@@ -24,7 +24,7 @@ class StampPreInvoiceTest extends TestCase
             'payment_form' => '01',
             'payment_method' => 'PUE',
             'pre_invoice' => true,
-            'payment_conditions' => 'Sin condiciones',
+            'payment_terms' => 'Sin condiciones',
             'status' => 'REGISTRADA',
             'receiver' => new Receiver([
                 'cfdi_use' => 'S01',
