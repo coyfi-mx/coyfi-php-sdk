@@ -14,6 +14,11 @@ class InvoiceStatus extends CoyfiObject
     public $cancellable;
     public $status_code;
     public $status;
+    /**
+     * Estatus de cancelación del SAT, p. ej. "Cancelado sin aceptación", "En proceso", "Solicitud rechazada".
+     */
+    public $cancellation_status;
+    public $uuid;
     public $authorized_certification_provider_id;
     public $updated_at;
     public $created_at;
